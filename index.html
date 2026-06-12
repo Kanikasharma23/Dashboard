@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Analytics Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>User Analytics</h2>
+            <p>Dashboard</p>
+        </div>
+        <ul>
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+            <li>
+                <i class="fa-solid fa-users"></i> Users
+            </li>
+            <li>
+                <i class="fa-solid fa-file-lines"></i>
+                Posts
+            </li>
+            <li>
+                <i class="fa-solid fa-comments"></i>
+                Comments
+            </li>
+            <li>
+                <i class="fa-solid fa-chart-line"></i>
+                Analytics
+            </li>
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome Back!</p>
+            </div>
+            <button id="refreshBtn">
+                Refresh Data
+            </button>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading">Loading...
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+            <div class="card">
+                <div>
+                    <h3>Total Users</h3>
+                    <h1 id="usersCount">0</h1>
+                </div>
+                <canvas id="usersChart"></canvas>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Total Posts</h3>
+                    <h1 id="postsCount">0</h1>
+                </div>
+                <canvas id="postsChart"></canvas>
+            </div>
+            <div class="card">
+                <div>
+                    <h3>Total Comments</h3>
+                    <h1 id="commentsCount">0</h1>
+                </div>
+                <canvas id="commentsChart"></canvas>
+            </div>
+        </div>
+        <!-- Search -->
+        <div class="searchBox">
+            <input type="text"id="search" placeholder="Search users by name or email">
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid">
+            <!-- Users -->
+            <div class="box">
+                <h2>Users</h2>
+                <div id="users">
+                </div>
+            </div>
+
+            <!-- Posts -->
+            <div class="box">
+                <h2>Recent Posts</h2>
+                <div id="posts">
+                </div>
+            </div>
+            <!-- Logs -->
+            <div class="box">
+                <h2>API Activity Logs</h2>
+                <ul id="apiLogs">
+                </ul>
+            </div>
+        </div>
+        <!-- Response Chart -->
+        <div class="chartBox">
+            <h2>API Response Time</h2>
+            <canvas id="responseChart"></canvas>
+        </div>
+    </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/retry.js"></script>
+<script src="js/search.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
